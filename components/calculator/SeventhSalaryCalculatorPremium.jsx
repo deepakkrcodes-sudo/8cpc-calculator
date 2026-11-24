@@ -91,7 +91,7 @@ export default function SeventhSalaryCalculatorPremium() {
         const salary = calculate7CPCSalary({
             level,
             basic: Number(basic),
-            daPercent: 60,
+            daPercent: 63,
             hraPercent,
             city,
             tptaType
