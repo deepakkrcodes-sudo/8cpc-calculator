@@ -99,6 +99,80 @@ export default function Home() {
         </p>
       </section>
 
+      {/* 8th CPC Latest Updates */}
+      <section className="rounded-xl border border-blue-200 bg-blue-50/60 p-4 sm:p-5 space-y-4">
+        <div>
+          <h2 className="text-lg font-semibold text-gray-900">
+            8th Pay Commission – Latest Updates
+          </h2>
+          <p className="mt-1 text-xs text-gray-500">
+            Official developments and important information | Updated: 15 December 2026
+          </p>
+        </div>
+
+        <div className="rounded-lg border border-blue-200 bg-white p-3 sm:p-4">
+          <h3 className="text-sm font-semibold text-blue-900">
+            Consultation process underway
+          </h3>
+          <p className="mt-1 text-sm leading-relaxed text-gray-700">
+            The 8th Central Pay Commission has been conducting stakeholder consultations
+            and announcing regional visits across India. Official notices during 2026
+            covered several states and Union Territories. The Commission&apos;s
+            recommendations, revised pay structure and fitment factor have not been
+            announced in the official notices reviewed.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <div className="rounded-lg border border-gray-200 bg-white p-3">
+            <p className="text-sm font-semibold text-gray-900">15 June 2026</p>
+            <p className="mt-1 text-xs text-gray-700">Final memorandum submission deadline</p>
+            <p className="mt-2 text-xs font-medium text-gray-500">Status: Closed</p>
+          </div>
+          <div className="rounded-lg border border-gray-200 bg-white p-3">
+            <p className="text-sm font-semibold text-gray-900">18 Months</p>
+            <p className="mt-1 text-xs leading-relaxed text-gray-700">
+              Report submission period following constitution of the Commission.
+            </p>
+          </div>
+          <div className="rounded-lg border border-gray-200 bg-white p-3">
+            <p className="text-sm font-semibold text-gray-900">Around May 2027</p>
+            <p className="mt-1 text-xs leading-relaxed text-gray-700">
+              Expected report submission target.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <h3 className="text-sm font-semibold text-gray-900">Recent official developments</h3>
+          <ol className="mt-2 space-y-2 border-l border-blue-200 pl-3">
+            <li className="text-xs leading-relaxed text-gray-700">
+              <span className="font-semibold text-gray-900">21 September 2026 – Mumbai:</span>{" "}
+              Regional visit announced for 22–23 October 2026.
+            </li>
+            <li className="text-xs leading-relaxed text-gray-700">
+              <span className="font-semibold text-gray-900">24 August 2026 – Bengaluru:</span>{" "}
+              Regional visit announced for 7–8 October 2026.
+            </li>
+            <li className="text-xs leading-relaxed text-gray-700">
+              <span className="font-semibold text-gray-900">11 August 2026 – Consultant guidelines:</span>{" "}
+              Partial modification to consultant engagement guidelines published.
+            </li>
+            <li className="text-xs leading-relaxed text-gray-700">
+              <span className="font-semibold text-gray-900">3 August 2026 – Jaipur:</span>{" "}
+              Regional visit announced for 31 August–1 September 2026.
+            </li>
+          </ol>
+        </div>
+
+        <p className="border-t border-blue-100 pt-3 text-xs leading-relaxed text-gray-500">
+          May 2027 is an estimated deadline calculated from the Commission&apos;s
+          constitution on 3 November 2025 and its 18-month reporting period; it is not
+          a confirmed implementation date. Official sources: 8th Central Pay Commission
+          website and Government of India parliamentary records.
+        </p>
+      </section>
+
       <section className="bg-white p-4 rounded-xl shadow-sm space-y-4">
         <div>
           <h2 className="text-lg font-semibold text-gray-900">
@@ -174,24 +248,7 @@ export default function Home() {
         </p>
       </section>
 
-      {/* Latest Update Banner */}
-      <section className="bg-yellow-50 border border-yellow-300 p-4 rounded-xl shadow-sm">
-        <h2 className="text-md font-semibold text-yellow-800">
-          🔔 Latest Update – 8th Pay Commission (May 2026)
-        </h2>
-
-        <p className="text-sm text-gray-800 mt-1">
-          The government has extended the deadline for submitting feedback and
-          representations to the 8th Pay Commission till <strong>31 May 2026</strong>.
-          The Commission is currently in the consultation phase, collecting inputs
-          from employees, pensioners and unions regarding salary structure,
-          fitment factor, allowances and pension revision.
-        </p>
-
-        <p className="text-xs text-gray-600 mt-2">
-          ⚠️ Final salary structure, fitment factor and pension changes are not yet decided.
-        </p>
-      </section>
+      
 
 
       <div className="block bg-gray-100 p-4 rounded-xl shadow-sm hover:shadow-md transition">
