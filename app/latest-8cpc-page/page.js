@@ -4,24 +4,56 @@ import { useState } from "react";
 
 const articlesData = [
   {
+    id: 5,
+    title: "Mumbai Visit Notice Published",
+    type: "official", tag: "Official Update", color: "blue", date: "21 September 2026",
+    summary: "The Commission published a notice for a Mumbai visit on 22–23 October 2026.",
+    crux: "Visit announced for 22–23 October",
+    points: ["Notice published on 21 September", "Stakeholder interaction notice"],
+    content: ["The notice listed 10 October as the last date for responses. The publication establishes the announced schedule."],
+    source: "https://8cpc.gov.in/whats-new/",
+    image: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1200"
+  },
+  {
+    id: 6,
+    title: "Bengaluru Visit Notice Published",
+    type: "official", tag: "Official Update", color: "blue", date: "24 August 2026",
+    summary: "The Commission announced a Bengaluru visit for 7–8 October 2026.",
+    crux: "Visit announced for 7–8 October",
+    points: ["Notice published on 24 August", "Response deadline listed as 18 September"],
+    content: ["The published notice provides the planned dates for the regional interaction."],
+    source: "https://8cpc.gov.in/whats-new/",
+    image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=1200"
+  },
+  {
+    id: 7,
+    title: "Lok Sabha Response on 8th CPC Recommendations",
+    type: "official", tag: "Official Update", color: "blue", date: "10 August 2026",
+    summary: "The Ministry of Finance stated that recommendations had not yet been submitted.",
+    crux: "Report pending at the time of the reply",
+    points: ["Unstarred Question No. 3456", "No fitment factor confirmed in the reply"],
+    content: ["The response described the position on 10 August 2026."],
+    source: "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU3456_qBmmiX.pdf",
+    image: "https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1200"
+  },
+  {
     id: 1,
-    title: "Memorandum Submission Deadline Extended to 31 May 2026",
+    title: "8th CPC Memorandum Submission Window Closed",
     type: "official",
     tag: "Official Update",
     color: "blue",
-    date: "April 2026",
+    date: "June 2026",
     summary:
-      "Government has extended the deadline for submission of memorandum for the 8th Pay Commission.",
-    crux: "Deadline extended from 30 April to 31 May 2026",
+      "The Commission’s memorandum submission window closed on 15 June 2026.",
+    crux: "Final submission deadline: 15 June 2026",
     points: [
-      "Extra time for employee unions",
+      "Responses invited from eligible stakeholders",
       "Important procedural milestone",
       "Submissions will shape recommendations",
     ],
     content: [
-      "The government has officially extended the deadline for submission of memorandum to the 8th Pay Commission. This gives employee unions and stakeholders additional time to present their demands.",
-      "Earlier, the deadline was set for 30 April 2026, but has now been extended to 31 May 2026, indicating that the consultation process is being taken seriously.",
-      "This stage is critical because inputs received during this phase will directly influence the recommendations of the commission.",
+      "The Commission invited representations from eligible employees, pensioners, associations and other stakeholders from 5 March to 15 June 2026.",
+      "The official submission page confirms that the response window is now closed.",
     ],
     image:
       "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1200",
@@ -224,6 +256,7 @@ export default function Latest8CPCPage() {
                     {article.content.map((c, i) => (
                       <p key={i}>{c}</p>
                     ))}
+                    {article.source && <a href={article.source} className="text-indigo-600 text-sm font-medium hover:underline">Official source →</a>}
 
                     <div className="pt-2">
                       <a

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-export default function OtherToolsSection() {
+export default function OtherToolsSection({ grouped = false }) {
 
     const tools = [
         // 🔥 TOP PRIORITY
@@ -89,8 +89,12 @@ export default function OtherToolsSection() {
         },
     ];
 
+    const orderedTools = grouped
+        ? [1, 7, 2, 8, 0, 3, 5, 6, 9, 4, 10].map(i => tools[i])
+        : tools;
+
     return (
-        <div className="mt-10">
+        <div className={grouped ? "mt-4" : "mt-10"}>
 
             {/* HEADER */}
             <div className="text-center mb-6">
@@ -105,13 +109,15 @@ export default function OtherToolsSection() {
             {/* GRID */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
-                {tools.map((tool, index) => (
+                {orderedTools.map((tool) => (
 
-                    <Link key={index} href={tool.link}>
+                    <Link key={tool.link} href={tool.link}>
 
                         <div
                             className={`h-full rounded-xl p-5 transition cursor-pointer flex flex-col justify-between
-              ${tool.highlight
+              ${grouped && tool.link === "/"
+                                    ? "bg-gradient-to-br from-indigo-100 to-blue-50 border border-indigo-300 shadow-sm hover:shadow-md"
+                                    : tool.highlight
                                     ? "bg-gradient-to-br from-indigo-50 to-blue-50 border border-indigo-200 shadow-sm hover:shadow-md"
                                     : "bg-white shadow-sm hover:shadow-md"
                                 }`}
