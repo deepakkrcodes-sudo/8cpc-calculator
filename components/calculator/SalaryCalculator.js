@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { payMatrix } from "@/data/payMatrix";
-import { calculateSalary } from "@/utils/salaryEngine";
+import { calculateSalary, getEstimatedTA8 } from "@/utils/salaryEngine";
 import SalaryIncreaseCard from "./SalaryIncreaseCard";
 import NetSalaryPremiumCard from "./NetSalaryCard";
 
@@ -30,6 +31,13 @@ export default function SalaryCalculator() {
     const [city, setCity] = useState("X");
     const [hraPercent, setHraPercent] = useState(24);
     const [tptaType, setTptaType] = useState("HIGHER");
+    const [ta8Override, setTa8Override] = useState(null);
+    const estimatedTA8 = level && basic
+        ? getEstimatedTA8(level, Number(basic), Number(fitment), tptaType)
+        : null;
+    const manualTA8 = ta8Override !== null && ta8Override !== "" &&
+        Number.isSafeInteger(Number(ta8Override)) && Number(ta8Override) >= 0
+        ? Number(ta8Override) : undefined;
 
     const [otherAllowances, setOtherAllowances] = useState([]);
     const [otherDeductions, setOtherDeductions] = useState([]);
@@ -150,6 +158,7 @@ export default function SalaryCalculator() {
             city,
             daPercent: daPercent8,
             tptaType,
+            ta8Override: manualTA8 ?? estimatedTA8,
             otherAllowances,
             otherDeductions
         });
@@ -163,6 +172,8 @@ export default function SalaryCalculator() {
         city,
         hraPercent,
         tptaType,
+        manualTA8,
+        estimatedTA8,
         otherAllowances,
         otherDeductions
     ]);
@@ -252,6 +263,7 @@ export default function SalaryCalculator() {
                             onChange={(e) => {
                                 setLevel(e.target.value);
                                 setBasic("");
+                                setTa8Override(null);
                             }}
                         >
                             <option value="">Select Level</option>
@@ -306,6 +318,7 @@ export default function SalaryCalculator() {
                                 setCity(c);
                                 setHraPercent(hraOptions[c][0]);
                                 setTptaType(c === "X" ? "HIGHER" : "OTHER");
+                                setTa8Override(null);
                             }}
                         >
                             <option value="X">X</option>
@@ -336,13 +349,16 @@ export default function SalaryCalculator() {
                     {/* TA */}
                     <div>
                         <label className="flex items-center gap-2 text-sm text-gray-700">
-                            <Bus size={15} className="text-amber-500" /> Transport Allowance
+                            <Bus size={15} className="text-amber-500" /> Transport Allowance City
                         </label>
 
                         <select
                             className="w-full mt-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-400"
                             value={tptaType}
-                            onChange={(e) => setTptaType(e.target.value)}
+                            onChange={(e) => {
+                                setTptaType(e.target.value);
+                                setTa8Override(null);
+                            }}
                         >
                             <option value="HIGHER">City Class X</option>
                             <option value="OTHER">City Class Y & Z</option>
@@ -351,6 +367,26 @@ export default function SalaryCalculator() {
                             <option value="NONE">None (Govt. Vehicle Provided)</option>
                         </select>
                     </div>
+
+                    {level && basic && <div>
+                        <label htmlFor="ta8" className="flex items-center gap-2 text-sm text-gray-700">
+                            <Bus size={15} className="text-amber-500" /> Transport Allowance (₹/month)
+                            <Link href="/8th-cpc-transport-allowance-calculator" className="mt-1 inline-block align-right text-xs text-indigo-600 hover:underline">
+                            Estimate your TA (8th CPC) →
+                        </Link>
+                        </label>
+                        <input
+                            id="ta8"
+                            type="number"
+                            min="0"
+                            step="1"
+                            className="w-full mt-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-400"
+                            value={ta8Override ?? estimatedTA8 ?? ""}
+                            onChange={(e) => setTa8Override(e.target.value)}
+                            onBlur={() => { if (manualTA8 === undefined) setTa8Override(null); }}
+                        />
+                    
+                    </div>}
 
                 </div>
 

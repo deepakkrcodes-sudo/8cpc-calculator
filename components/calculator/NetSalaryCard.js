@@ -30,10 +30,8 @@ function useCountUp(endValue, duration = 900, trigger) {
 }
 
 export default function NetSalaryGrowthPremium({ result, trigger }) {
-  if (!result) return null;
-
-  const before = Number(result.seventh.net) || 0;
-  const after = Number(result.eighth.net) || 0;
+  const before = Number(result?.seventh.net) || 0;
+  const after = Number(result?.eighth.net) || 0;
 
   const increase = after - before;
   const percent = before > 0 ? Math.round((increase / before) * 100) : 0;
@@ -41,6 +39,8 @@ export default function NetSalaryGrowthPremium({ result, trigger }) {
   const animatedAfter = useCountUp(after, 1000, trigger);
   const animatedBefore = useCountUp(before, 700, trigger);
   const animatedIncrease = useCountUp(increase, 1000, trigger);
+
+  if (!result) return null;
 
   return (
     <div className="relative overflow-hidden rounded-2xl p-[1px] 

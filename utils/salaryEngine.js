@@ -76,6 +76,12 @@ export function getTABase(level, basic, tptaType) {
   return ta;
 }
 
+// The projection uses the same revised-basic lookup previously used for 8th CPC TA.
+export function getEstimatedTA8(level, basic, fitmentFactor, tptaType) {
+  const revisedBasic = Math.round(basic * fitmentFactor);
+  return Math.round(getTABase(level, revisedBasic, tptaType) * 1.60);
+}
+
 
 // ===============================
 // INCOME TAX (NEW REGIME)
@@ -142,6 +148,7 @@ export function calculateSalary({
   city,
   daPercent,
   tptaType,
+  ta8Override,
   otherAllowances,
   otherDeductions
 
@@ -235,13 +242,9 @@ export function calculateSalary({
       revisedBasic * hraPercent8 / 100
     );
 
-  const taBase8 =
-    getTABase(level, revisedBasic, tptaType);
-
-  const ta8 =
-    Math.round(
-      taBase8 * (1 + daPercent / 100)
-    );
+  const ta8 = Number.isFinite(ta8Override) && ta8Override >= 0
+    ? Math.round(ta8Override)
+    : getEstimatedTA8(level, basic, fitmentFactor, tptaType);
 
 
 
