@@ -1,6 +1,7 @@
 "use client";
 
 import { PlusCircle, MinusCircle } from "lucide-react";
+import { getPensionDeductions } from "@/utils/pensionDeductions";
 
 export default function SalaryBreakdown({
     result,
@@ -22,14 +23,8 @@ export default function SalaryBreakdown({
     if (!result) return null;
 
     const r = result;
-    const pensionDeduction7 =
-        pensionType === "NPS"
-            ? editableDeductions.nps7
-            : gpf.gpf7;
-    const pensionDeduction8 =
-        pensionType === "NPS"
-            ? editableDeductions.nps8
-            : gpf.gpf8;
+    const { seventh: pensionDeduction7, eighth: pensionDeduction8 } =
+        getPensionDeductions(pensionType, editableDeductions, gpf);
     const otherDeduction7 =
         otherDeductions.reduce((sum, d) => sum + (d.amount7 || 0), 0);
     const otherDeduction8 =
@@ -187,7 +182,16 @@ export default function SalaryBreakdown({
                 {/* 🔥 FIXED DEDUCTIONS */}
 
 
-                {pensionType === "NPS" ? (
+                {pensionType === "UPS" ? (
+                    <div className="grid grid-cols-3 gap-2 items-center py-2 text-sm">
+                        <div>
+                            <div>UPS Contribution</div>
+                            <p className="text-xs text-gray-500">10% of Basic + DA</p>
+                        </div>
+                        <div className="text-center">₹ {pensionDeduction7.toLocaleString("en-IN")}</div>
+                        <div className="text-center text-indigo-600 font-medium">₹ {pensionDeduction8.toLocaleString("en-IN")}</div>
+                    </div>
+                ) : pensionType === "NPS" ? (
                     <div className="grid grid-cols-3 gap-2 items-center py-2 text-sm">
                         <div>
                             <div>NPS Contribution</div>

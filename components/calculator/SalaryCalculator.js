@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { payMatrix } from "@/data/payMatrix";
 import { calculateSalary, getEstimatedTA8 } from "@/utils/salaryEngine";
+import { getUPSContribution, getPensionDeductions } from "@/utils/pensionDeductions";
 import SalaryIncreaseCard from "./SalaryIncreaseCard";
 import NetSalaryPremiumCard from "./NetSalaryCard";
 
@@ -94,6 +95,8 @@ export default function SalaryCalculator() {
     const [editableDeductions, setEditableDeductions] = useState({
         nps7: 0,
         nps8: 0,
+        ups7: 0,
+        ups8: 0,
         cgegis7: 0,
         cgegis8: 0,
         cghs7: 0,
@@ -132,6 +135,8 @@ export default function SalaryCalculator() {
         setEditableDeductions({
             nps7: result.seventh.nps,
             nps8: result.eighth.nps,
+            ups7: getUPSContribution(result.seventh.basic, result.seventh.da),
+            ups8: getUPSContribution(result.eighth.basic, result.eighth.da),
             cgegis7: result.seventh.cgegis,
             cgegis8: result.eighth.cgegis,
             cghs7: result.seventh.cghs,
@@ -184,38 +189,32 @@ export default function SalaryCalculator() {
     const otherDeduction8 =
         otherDeductions.reduce((sum, d) => sum + (d.amount8 || 0), 0);
 
-    const pensionDeduction7 =
-        pensionType === "NPS"
-            ? editableDeductions.nps7
-            : gpf.gpf7;
+    const { seventh: pensionDeduction7, eighth: pensionDeduction8 } =
+        getPensionDeductions(pensionType, editableDeductions, gpf);
 
-    const pensionDeduction8 =
-        pensionType === "NPS"
-            ? editableDeductions.nps8
-            : gpf.gpf8;
-
+    const net7 = result
+        ? result.seventh.gross - pensionDeduction7 - editableDeductions.cgegis7 -
+            editableDeductions.cghs7 - editableDeductions.tax7 - otherDeduction7
+        : 0;
+    const net8 = result
+        ? result.eighth.gross - pensionDeduction8 - editableDeductions.cgegis8 -
+            editableDeductions.cghs8 - editableDeductions.tax8 - otherDeduction8
+        : 0;
     const adjustedResult = result
         ? {
             ...result,
             seventh: {
                 ...result.seventh,
-                net:
-                    result.seventh.gross -
-                    pensionDeduction7 -
-                    editableDeductions.cgegis7 -
-                    editableDeductions.cghs7 -
-                    editableDeductions.tax7 -
-                    otherDeduction7
+                net: net7
             },
             eighth: {
                 ...result.eighth,
-                net:
-                    result.eighth.gross -
-                    pensionDeduction8 -
-                    editableDeductions.cgegis8 -
-                    editableDeductions.cghs8 -
-                    editableDeductions.tax8 -
-                    otherDeduction8
+                net: net8
+            },
+            difference: {
+                monthly: net8 - net7,
+                annual: (net8 - net7) * 12,
+                percent: net7 ? Math.round((net8 - net7) / net7 * 100) : 0
             }
         }
         : null;
@@ -396,16 +395,17 @@ export default function SalaryCalculator() {
                         Pension System
                     </label>
 
-                    <div className="mt-2 grid grid-cols-2 gap-3">
+                    <div className="mt-2 grid grid-cols-3 gap-2 sm:gap-3">
 
                         {[
                             { label: "NPS", value: "NPS" },
-                            { label: "OPS", value: "OPS" }
+                            { label: "OPS", value: "OPS" },
+                            { label: "UPS", value: "UPS" }
                         ].map((option) => (
 
                             <label
                                 key={option.value}
-                                className={`flex items-center gap-2 rounded-xl border px-4 py-3 text-sm transition cursor-pointer
+                                className={`flex items-center gap-1 sm:gap-2 rounded-xl border px-2 sm:px-4 py-3 text-sm transition cursor-pointer
           ${pensionType === option.value
                                         ? "border-indigo-500 bg-indigo-50 text-indigo-700"
                                         : "border-gray-200 bg-white text-gray-700"
