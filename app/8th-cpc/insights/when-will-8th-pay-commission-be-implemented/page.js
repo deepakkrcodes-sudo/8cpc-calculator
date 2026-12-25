@@ -91,7 +91,7 @@ export default function ImplementationTimelineArticle() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <nav aria-label="Breadcrumb" className="text-xs text-gray-500"><Link href="/8th-cpc/insights" className="hover:text-indigo-700">8th CPC Insights</Link><span aria-hidden="true"> / </span><span>Implementation date and arrears</span></nav>
       <header className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7">
-        <p className="text-xs font-semibold uppercase tracking-wider text-indigo-700">8th CPC timeline · Updated 20 December 2026</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-indigo-700">8th CPC timeline · Updated Dec 2026</p>
         <h1 className="mt-2 max-w-4xl text-2xl font-semibold leading-tight text-gray-950 sm:text-4xl">When Will the 8th Pay Commission Be Implemented? Expected Date &amp; Arrears</h1>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-gray-600 sm:text-base">The effective date, report deadline and the day money reaches your account are different milestones. Here is the current timeline, what history can tell us, and how illustrative arrears estimates are worked out.</p>
       </header>

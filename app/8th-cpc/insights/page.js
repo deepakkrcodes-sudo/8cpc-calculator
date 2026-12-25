@@ -6,6 +6,19 @@ import { useState } from "react";
 const blogData = [
 
     {
+        id: 5,
+        slug: "when-will-8th-pay-commission-be-implemented",
+        title: "When Will the 8th Pay Commission Be Implemented?",
+        category: "guides",
+        date: "December 2026",
+        readTime: "12 min read",
+        image:
+            "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1200",
+        excerpt:
+            "Understand the May 2027 report deadline, government approval process, salary payment timeline and the latest estimates for 8th CPC arrears."
+    },
+
+    {
         id: 8,
         slug: "8th-cpc-differentiated-pay-structure",
         title: "Will the 8th Pay Commission Give Different Salary Increases to IAS, IPS, Scientists and Technical Employees?",
@@ -42,19 +55,6 @@ const blogData = [
             "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1200",
         excerpt:
             "What do JPMorgan's 1.83 fitment factor, ₹4 lakh crore arrears and 40:60 payment estimates really mean? A detailed breakdown of the numbers, assumptions and likely employee impact."
-    },
-
-    {
-        id: 5,
-        slug: "when-will-8th-pay-commission-be-implemented",
-        title: "When Will the 8th Pay Commission Be Implemented?",
-        category: "guides",
-        date: "December 2026",
-        readTime: "12 min read",
-        image:
-            "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1200",
-        excerpt:
-            "Understand the May 2027 report deadline, government approval process, salary payment timeline and the latest estimates for 8th CPC arrears."
     },
 
     {

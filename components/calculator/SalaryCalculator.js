@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { payMatrix } from "@/data/payMatrix";
 import { calculateSalary, getEstimatedTA8 } from "@/utils/salaryEngine";
+import { formatINR } from "@/utils/format";
 import { getUPSContribution, getPensionDeductions } from "@/utils/pensionDeductions";
 import SalaryIncreaseCard from "./SalaryIncreaseCard";
 import NetSalaryPremiumCard from "./NetSalaryCard";
@@ -33,12 +34,17 @@ export default function SalaryCalculator() {
     const [hraPercent, setHraPercent] = useState(24);
     const [tptaType, setTptaType] = useState("HIGHER");
     const [ta8Override, setTa8Override] = useState(null);
+    const [ta8Focused, setTa8Focused] = useState(false);
     const estimatedTA8 = level && basic
         ? getEstimatedTA8(level, Number(basic), Number(fitment), tptaType)
         : null;
     const manualTA8 = ta8Override !== null && ta8Override !== "" &&
         Number.isSafeInteger(Number(ta8Override)) && Number(ta8Override) >= 0
         ? Number(ta8Override) : undefined;
+    const ta8Value = ta8Override ?? estimatedTA8 ?? "";
+    const ta8DisplayValue = ta8Value === ""
+        ? ""
+        : ta8Focused ? String(ta8Value) : formatINR(ta8Value);
 
     const [otherAllowances, setOtherAllowances] = useState([]);
     const [otherDeductions, setOtherDeductions] = useState([]);
@@ -374,16 +380,24 @@ export default function SalaryCalculator() {
                             Estimate your TA (8th CPC) →
                         </Link>
                         </label>
-                        <input
-                            id="ta8"
-                            type="number"
-                            min="0"
-                            step="1"
-                            className="w-full mt-1 rounded-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-400"
-                            value={ta8Override ?? estimatedTA8 ?? ""}
-                            onChange={(e) => setTa8Override(e.target.value)}
-                            onBlur={() => { if (manualTA8 === undefined) setTa8Override(null); }}
-                        />
+                        <div className="relative mt-1">
+                            <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm font-semibold text-gray-500">₹</span>
+                            <input
+                                id="ta8"
+                                type="text"
+                                inputMode="numeric"
+                                pattern="[0-9,]*"
+                                aria-label="Transport Allowance in rupees per month"
+                                className="w-full rounded-lg border border-gray-300 py-2 pl-8 pr-3 text-sm tabular-nums focus:border-indigo-500 focus:ring-2 focus:ring-indigo-400"
+                                value={ta8DisplayValue}
+                                onFocus={() => setTa8Focused(true)}
+                                onChange={(e) => setTa8Override(e.target.value.replace(/\D/g, ""))}
+                                onBlur={() => {
+                                    if (manualTA8 === undefined) setTa8Override(null);
+                                    setTa8Focused(false);
+                                }}
+                            />
+                        </div>
                     
                     </div>}
 
