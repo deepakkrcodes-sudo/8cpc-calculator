@@ -21,6 +21,10 @@ export default function sitemap() {
     { url: "https://8cpccalculator.com/8th-cpc/insights/factors-affecting-8th-pay-commission" },
     { url: "https://8cpccalculator.com/8th-cpc/insights/8th-cpc-questions-analysis" },
     { url: "https://8cpccalculator.com/8th-cpc/insights" },
+    { url: "https://8cpccalculator.com/8th-cpc/insights/when-will-8th-pay-commission-be-implemented" },
+    { url: "https://8cpccalculator.com/8th-cpc/insights/jpmorgan-8th-cpc-report-fitment-factor-arrears" },
+    { url: "https://8cpccalculator.com/8th-cpc/insights/nc-jcm-3-833-fitment-factor-calculation" },
+    { url: "https://8cpccalculator.com/8th-cpc/insights/8th-cpc-differentiated-pay-structure" },
 
 
   ];

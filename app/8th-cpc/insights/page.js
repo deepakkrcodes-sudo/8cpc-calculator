@@ -6,6 +6,58 @@ import { useState } from "react";
 const blogData = [
 
     {
+        id: 8,
+        slug: "8th-cpc-differentiated-pay-structure",
+        title: "Will the 8th Pay Commission Give Different Salary Increases to IAS, IPS, Scientists and Technical Employees?",
+        category: "analysis",
+        date: "December 2026",
+        readTime: "12 min read",
+        image:
+            "https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=1200",
+        excerpt:
+            "What the 8th CPC questionnaire says about sector benchmarks, Group A recruitment and scientific pay—and what it does not yet decide."
+    },
+
+    {
+        id: 7,
+        slug: "nc-jcm-3-833-fitment-factor-calculation",
+        title: "NC-JCM's 3.833 Fitment Factor: The Real Mathematics Behind ₹69,000 Minimum Pay",
+        category: "analysis",
+        date: "December 2026",
+        readTime: "14 min read",
+        image:
+            "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1200",
+        excerpt:
+            "Explore how NC-JCM arrived at the 3.833 fitment factor, the five-unit family wage formula, proposed pay-level mergers and whether the demand could become the basis of the 8th CPC salary revision."
+    },
+
+    {
+        id: 6,
+        slug: "jpmorgan-8th-cpc-report-fitment-factor-arrears",
+        title: "JPMorgan's 8th CPC Report Decoded: Fitment Factor, Salary Hike & Arrears",
+        category: "analysis",
+        date: "December 2026",
+        readTime: "12 min read",
+        image:
+            "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1200",
+        excerpt:
+            "What do JPMorgan's 1.83 fitment factor, ₹4 lakh crore arrears and 40:60 payment estimates really mean? A detailed breakdown of the numbers, assumptions and likely employee impact."
+    },
+
+    {
+        id: 5,
+        slug: "when-will-8th-pay-commission-be-implemented",
+        title: "When Will the 8th Pay Commission Be Implemented?",
+        category: "guides",
+        date: "December 2026",
+        readTime: "12 min read",
+        image:
+            "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1200",
+        excerpt:
+            "Understand the May 2027 report deadline, government approval process, salary payment timeline and the latest estimates for 8th CPC arrears."
+    },
+
+    {
         id: 3,
         slug: "most-probable-fitment-factor-8th-cpc",
         title: "Most Probable 8th CPC Fitment Factor - 2026 Analysis",
