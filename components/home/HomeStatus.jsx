@@ -22,7 +22,7 @@ export function HomeLatestUpdates() {
   return <section className="rounded-xl border border-blue-200 bg-blue-50/60 p-4 sm:p-5 space-y-4">
     <div>
       <h2 className="text-lg font-semibold text-gray-900">8th Pay Commission – Latest Updates</h2>
-      <p className="mt-1 text-xs text-gray-500">Last verified: 20 December 2026</p>
+      <p className="mt-1 text-xs text-gray-500">Updated Dec 2026</p>
     </div>
     <div className="rounded-lg border border-blue-200 bg-white p-3 sm:p-4">
       <p className="text-sm leading-relaxed text-gray-700">The Commission has published consultation and regional visit notices. The latest notice listed on its website concerns Mumbai in October 2026. The official sources reviewed do not announce a final fitment factor, revised pay matrix or implementation date.</p>
