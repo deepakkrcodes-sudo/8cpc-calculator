@@ -6,6 +6,27 @@ import { useState } from "react";
 const blogData = [
 
     {
+        id: 10,
+        href: "/8th-cpc-lok-sabha-questions-answers",
+        title: "8th Pay Commission in Lok Sabha: What the Government Confirmed",
+        category: "guides",
+        date: "December 2026",
+        readTime: "12 min read",
+        image: "https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1200",
+        excerpt: "A source-based reading of Lok Sabha Questions 3456 and 3571, the 18-month reporting period, beneficiary counts and what remains undecided."
+    },
+    {
+        id: 9,
+        href: "/8th-cpc-state-wise-consultations",
+        title: "8th Pay Commission State Visits: What Happened and What Visits Mean",
+        category: "guides",
+        date: "December 2026",
+        readTime: "12 min read",
+        image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1200",
+        excerpt: "Review the published regional visit notices, distinguish scheduled visits from verified proceedings, and understand how stakeholder input fits the process."
+    },
+
+    {
         id: 5,
         slug: "when-will-8th-pay-commission-be-implemented",
         title: "When Will the 8th Pay Commission Be Implemented?",
@@ -152,7 +173,7 @@ export default function BlogPage() {
 
             <div className="grid gap-6 sm:grid-cols-2">
                 {filtered.map((blog) => (
-                    <Link key={blog.id} href={`/8th-cpc/insights/${blog.slug}`}>
+                    <Link key={blog.id} href={blog.href || `/8th-cpc/insights/${blog.slug}`}>
                         <div className="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition cursor-pointer overflow-hidden">
                             <img
                                 src={blog.image}

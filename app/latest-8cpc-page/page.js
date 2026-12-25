@@ -1,278 +1,68 @@
-"use client";
+import Link from "next/link";
 
-import { useState } from "react";
+export const metadata = {
+  title: "8th Pay Commission Latest Updates & Official Tracker | 8CPC Calculator",
+  description: "Follow verified 8th Central Pay Commission notices, consultation schedules, parliamentary answers and evidence-based salary and pension analysis.",
+  alternates: { canonical: "https://8cpccalculator.com/latest-8cpc-page" },
+};
 
-const articlesData = [
-  {
-    id: 5,
-    title: "Mumbai Visit Notice Published",
-    type: "official", tag: "Official Update", color: "blue", date: "21 September 2026",
-    summary: "The Commission published a notice for a Mumbai visit on 22–23 October 2026.",
-    crux: "Visit announced for 22–23 October",
-    points: ["Notice published on 21 September", "Stakeholder interaction notice"],
-    content: ["The notice listed 10 October as the last date for responses. The publication establishes the announced schedule."],
-    source: "https://8cpc.gov.in/whats-new/",
-    image: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1200"
-  },
-  {
-    id: 6,
-    title: "Bengaluru Visit Notice Published",
-    type: "official", tag: "Official Update", color: "blue", date: "24 August 2026",
-    summary: "The Commission announced a Bengaluru visit for 7–8 October 2026.",
-    crux: "Visit announced for 7–8 October",
-    points: ["Notice published on 24 August", "Response deadline listed as 18 September"],
-    content: ["The published notice provides the planned dates for the regional interaction."],
-    source: "https://8cpc.gov.in/whats-new/",
-    image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=1200"
-  },
-  {
-    id: 7,
-    title: "Lok Sabha Response on 8th CPC Recommendations",
-    type: "official", tag: "Official Update", color: "blue", date: "10 August 2026",
-    summary: "The Ministry of Finance stated that recommendations had not yet been submitted.",
-    crux: "Report pending at the time of the reply",
-    points: ["Unstarred Question No. 3456", "No fitment factor confirmed in the reply"],
-    content: ["The response described the position on 10 August 2026."],
-    source: "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU3456_qBmmiX.pdf",
-    image: "https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1200"
-  },
-  {
-    id: 1,
-    title: "8th CPC Memorandum Submission Window Closed",
-    type: "official",
-    tag: "Official Update",
-    color: "blue",
-    date: "June 2026",
-    summary:
-      "The Commission’s memorandum submission window closed on 15 June 2026.",
-    crux: "Final submission deadline: 15 June 2026",
-    points: [
-      "Responses invited from eligible stakeholders",
-      "Important procedural milestone",
-      "Submissions will shape recommendations",
-    ],
-    content: [
-      "The Commission invited representations from eligible employees, pensioners, associations and other stakeholders from 5 March to 15 June 2026.",
-      "The official submission page confirms that the response window is now closed.",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1200",
-  },
-  {
-    id: 2,
-    title: "8th CPC Consultation Meetings Begin in Delhi",
-    type: "official",
-    tag: "Key Development",
-    color: "indigo",
-    date: "April 2026",
-    summary:
-      "Multi-day consultation meetings have started in Delhi involving stakeholders and employee representatives.",
-    crux: "Consultation phase officially begins",
-    points: [
-      "Meetings held from 28–30 April",
-      "Discussion on pay, allowances, and pension",
-      "Stakeholder engagement initiated",
-    ],
-    content: [
-      "The 8th Pay Commission has begun its consultation meetings in Delhi, marking a significant step in the process.",
-      "These meetings involve discussions on salary structure, fitment factor, allowances, and pension-related aspects.",
-      "This indicates that the commission has moved from expectation phase to active engagement and groundwork.",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=1200",
-  },
-  {
-    id: 3,
-    title: "Stakeholder Interaction & Field Visits Planned",
-    type: "official",
-    tag: "Official Process",
-    color: "blue",
-    date: "April 2026",
-    summary:
-      "Structured interaction sessions and department-level visits are being scheduled.",
-    crux: "Field visits and department inputs to shape report",
-    points: [
-      "Sessions with employee groups",
-      "Department-level consultations",
-      "Real-world data collection",
-    ],
-    content: [
-      "The commission has outlined a structured consultation process including interactions with employee groups.",
-      "Field visits to departments such as Railways and Defence are planned to understand ground realities.",
-      "These insights will play a crucial role in forming balanced and realistic recommendations.",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=1200",
-  },
-  {
-    id: 4,
-    title: "What Deadline Extension Means for 8th CPC Outcome",
-    type: "analysis",
-    tag: "Analysis",
-    color: "purple",
-    date: "April 2026",
-    summary:
-      "Understanding how the extended timeline may impact salary revision and recommendations.",
-    crux: "More time = more detailed and stronger demands",
-    points: [
-      "Unions can refine demands",
-      "More data-backed proposals",
-      "Possibility of better outcomes",
-    ],
-    content: [
-      "The extension of deadline gives employee unions additional time to prepare comprehensive and data-backed demands.",
-      "This can potentially result in more realistic and well-supported proposals being submitted to the commission.",
-      "In past commissions, detailed submissions have had a measurable impact on final outcomes.",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1200",
-  },
+const official = "https://8cpc.gov.in/whats-new/";
+const updates = [
+  { date: "10 August 2026", category: "Parliament · High importance", title: "Lok Sabha answers set out what is and is not decided", summary: "In Unstarred Question 3571, the Ministry named the Commission’s three members, confirmed the 18-month recommendation period and gave approximate civilian employee and pensioner counts. It said recommendations had not yet been submitted and did not provide a proposed effective date or state-wise counts. In Question 3456, it did not state the number of meetings or a fitment factor.", why: "These replies are the clearest dated government statement in the reviewed record on the Commission’s progress and the limits of what has been announced.", source: "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU3571_uBzBwv.pdf", analysis: "/8th-cpc-lok-sabha-questions-answers" },
+  { date: "21 September 2026 · notice; visit scheduled 22–23 October", category: "Commission notice", title: "Commission published a notice for a Mumbai visit", summary: "The notice invited eligible organisations and associations to request an appointment for the stated Mumbai dates. It said venue and detailed interaction schedules would be communicated later. The notice establishes the planned visit, but the reviewed public record does not include minutes or a report confirming what took place.", why: "A city visit notice is evidence of a planned consultation opportunity, not evidence of a particular demand being accepted or a decision being made.", source: "https://cdnbbsr.s3waas.gov.in/s354b2b21af94108d83c2a909d5b0a6a50/uploads/2026/09/20260922706558868.pdf", analysis: "/8th-cpc-state-wise-consultations" },
+  { date: "11 August 2026", category: "Commission administration", title: "Consultant engagement guidelines partially modified", summary: "The Commission listed a partial modification to its consultant engagement guidelines. The notice concerns support for the Commission’s work; it does not announce pay, pension or fitment recommendations.", why: "Consultant engagement is part of the Commission’s administrative and analytical setup.", source: "https://cdnbbsr.s3waas.gov.in/s354b2b21af94108d83c2a909d5b0a6a50/uploads/2026/08/202608111740647641.pdf" },
+  { date: "29 May 2026", category: "Submission process", title: "Final memorandum deadline extended to 15 June 2026", summary: "The Commission’s notice called 15 June the final deadline and said no further extension would be granted. Its memorandum portal now records the response window as closed.", why: "Representations are stakeholder inputs; they are not Commission recommendations or government decisions.", source: "https://cdnbbsr.s3waas.gov.in/s354b2b21af94108d83c2a909d5b0a6a50/uploads/2026/05/20260529767743433.pdf" },
+  { date: "5 February–31 March 2026", category: "Questionnaire", title: "18-question MyGov questionnaire exercise completed", summary: "The Commission invited structured inputs through an 18-question questionnaire hosted on MyGov. The response period ended on 31 March after an extension; the Commission’s page says the window is closed.", why: "The questionnaire gathered views to inform the Commission. Its existence does not show which proposals will be adopted.", source: "https://8cpc.gov.in/8th-central-pay-commission/" },
+  { date: "3 November 2025", category: "Government resolution", title: "Government constituted the Eighth Central Pay Commission", summary: "The resolution appointed Justice Ranjana Prakash Desai as Chairperson, Prof. Pulak Ghosh as part-time Member and Pankaj Jain as Member-Secretary. It directs the Commission to make recommendations within 18 months of constitution.", why: "This resolution establishes the Commission, its terms of reference and reporting milestone.", source: "https://8cpc.gov.in/terms-of-reference/" },
 ];
 
+const topics = [
+  ["Commission and official notifications", "Resolution, questionnaire, memorandum process and administrative notices.", "https://8cpc.gov.in/whats-new/"],
+  ["State-wise consultations", "Published regional visit notices and what they can establish.", "/8th-cpc-state-wise-consultations"],
+  ["Lok Sabha and parliamentary responses", "Read Questions 3456 and 3571 against their original answers.", "/8th-cpc-lok-sabha-questions-answers"],
+  ["Employee and pensioner demands", "Understand submissions as stakeholder positions, not decisions.", "https://8cpc.gov.in/8cpc-memorandum-submission/"],
+  ["Fitment factor and salary analysis", "Compare scenarios clearly labelled as illustrations or estimates.", "/8th-cpc/insights/most-probable-fitment-factor-8th-cpc"],
+  ["Pension and retirement benefits", "Review the ToR coverage and pension scenario tools.", "/8th-cpc-pension-calculator"],
+  ["Implementation timeline", "Separate the report milestone, government review and implementation.", "/8th-cpc/insights/when-will-8th-pay-commission-be-implemented"],
+];
+
+const timeline = [
+  ["3 Nov 2025", "Government resolution constitutes the 8th CPC and sets its ToR and 18-month reporting period.", "https://8cpc.gov.in/terms-of-reference/"],
+  ["5 Feb 2026", "18-question questionnaire response period opens on MyGov.", "https://8cpc.gov.in/8th-central-pay-commission/"],
+  ["5 Mar 2026", "Online memorandum and representation process opens.", "https://8cpc.gov.in/8cpc-memorandum-submission/"],
+  ["31 Mar 2026", "Extended questionnaire deadline; response window then closed.", "https://8cpc.gov.in/8th-central-pay-commission/"],
+  ["29 May 2026", "Memorandum deadline extended to 15 June and described as final.", "https://cdnbbsr.s3waas.gov.in/s354b2b21af94108d83c2a909d5b0a6a50/uploads/2026/05/20260529767743433.pdf"],
+  ["10 Aug 2026", "Lok Sabha Questions 3456 and 3571 answered by the Ministry of Finance.", "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU3571_uBzBwv.pdf"],
+  ["21 Sep 2026", "Mumbai visit notice published for 22–23 October; notice alone does not confirm proceedings.", "https://cdnbbsr.s3waas.gov.in/s354b2b21af94108d83c2a909d5b0a6a50/uploads/2026/09/20260922706558868.pdf"],
+  ["4 Nov 2026", "Official Commission website displays this as its last-updated date; no later Commission item appears in its reviewed What's New list.", "https://8cpc.gov.in/whats-new/"],
+];
+
+function SectionHeading({ eyebrow, children, id }) { return <div id={id} className="mb-5"><p className="text-xs font-bold uppercase tracking-[.16em] text-indigo-700">{eyebrow}</p><h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">{children}</h2></div>; }
+function External({ href, children }) { return <a href={href} target="_blank" rel="noreferrer" className="font-medium text-indigo-700 underline decoration-indigo-300 underline-offset-4 hover:text-indigo-900">{children}</a>; }
+
 export default function Latest8CPCPage() {
-  const [activeTab, setActiveTab] = useState("all");
-  const [expanded, setExpanded] = useState(null);
-
-  const filteredArticles =
-    activeTab === "all"
-      ? articlesData
-      : articlesData.filter((a) => a.type === activeTab);
-
-  const getBorderColor = (color) => {
-    if (color === "blue") return "border-blue-500";
-    if (color === "purple") return "border-purple-500";
-    if (color === "indigo") return "border-indigo-500";
-    return "border-gray-300";
-  };
-
-  const getTagStyle = (color) => {
-    if (color === "blue") return "bg-blue-100 text-blue-700";
-    if (color === "purple") return "bg-purple-100 text-purple-700";
-    if (color === "indigo") return "bg-indigo-100 text-indigo-700";
-    return "bg-gray-100 text-gray-700";
-  };
-
-  return (
-    <div className="w-full max-w-full sm:max-w-[1200px] lg:max-w-[1100px] xl:max-w-[1000px] mx-auto px-2 sm:px-6 lg:px-8 py-6 space-y-6">
-
-      {/* HERO */}
-      <div className="text-center space-y-4">
-        <h1 className="text-xl md:text-2xl font-semibold tracking-tight">
-          <span className="bg-gradient-to-r from-indigo-600 via-blue-600 to-purple-600 bg-clip-text text-transparent">
-            Latest on 8th CPC – Official Updates & Analysis
-          </span>
-        </h1>
-
-        <p className="text-xs md:text-sm text-gray-600 max-w-3xl mx-auto">
-          Track real government updates, commission developments and decoded insights in a clean, structured format.
-        </p>
-
-        <div className="mx-auto h-[2px] w-40 md:w-56 lg:w-72 bg-gradient-to-r from-indigo-500 via-blue-500 to-purple-500 rounded-full opacity-80"></div>
+  return <main className="mx-auto max-w-6xl space-y-12 px-4 py-8 sm:px-6 lg:px-8">
+    <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="max-w-3xl"><p className="mb-3 text-sm font-semibold text-indigo-700">8th Central Pay Commission · verified tracker</p><h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">8th Pay Commission: Latest Updates, Official News &amp; In-Depth Analysis</h1><p className="mt-4 max-w-2xl leading-7 text-slate-600">A source-led record of official developments, Commission activities, parliamentary responses and employee or pensioner submissions, with analysis clearly separated from confirmed decisions.</p></div>
+        <div className="shrink-0 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600"><span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">Last verified</span><time dateTime="2026-12-25" className="mt-1 block font-semibold text-slate-900">25 December 2026</time></div>
       </div>
+    </header>
 
-      {/* FILTERS */}
-      <div className="flex justify-center gap-3 flex-wrap">
-        {["all", "official", "analysis"].map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`px-3 py-1 text-xs rounded-full border ${
-              activeTab === tab
-                ? "bg-indigo-600 text-white"
-                : "bg-white text-gray-600"
-            }`}
-          >
-            {tab.toUpperCase()}
-          </button>
-        ))}
-      </div>
+    <section aria-labelledby="status-title"><SectionHeading eyebrow="At a glance" id="status-title">Current 8th CPC status</SectionHeading><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {[["Constituted", "3 November 2025", "Officially confirmed"], ["Commission", "Justice Ranjana Prakash Desai · Chairperson; Prof. Pulak Ghosh · part-time Member; Pankaj Jain · Member-Secretary", "Officially confirmed"], ["Reporting period", "Recommendations due within 18 months of constitution", "Officially confirmed"], ["Latest listed activity", "Mumbai visit notice dated 21 September 2026; visit dates were 22–23 October", "Notice published; proceedings not verified"], ["Fitment factor", "No 8th CPC factor has been announced in the reviewed official record", "Not yet announced"], ["Implementation date", "No final implementation date confirmed in the reviewed reply and notices", "Not yet announced"], ["Recommendations", "The Ministry said on 10 August 2026 that recommendations had not yet been submitted", "Pending as of that reply"], ["Salary scenarios", "Figures in calculators and analysis are illustrative unless tied to an official order", "Analytical estimate"]].map(([label, value, status]) => <article key={label} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><h3 className="text-sm font-semibold text-slate-500">{label}</h3><p className="mt-2 text-sm font-semibold leading-6 text-slate-900">{value}</p><p className="mt-3 inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">{status}</p></article>)}
+    </div><p className="mt-4 rounded-lg border-l-4 border-amber-400 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">The 18-month reporting milestone is a deadline for recommendations. It is not a guaranteed salary implementation date: the Government must examine recommendations and issue any decisions and orders.</p></section>
 
-      {/* CARDS */}
-      <div className="space-y-4">
-        {filteredArticles.map((article) => (
-          <div
-            key={article.id}
-            className={`bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition p-5 border-l-4 ${getBorderColor(
-              article.color
-            )}`}
-          >
-            <div className="flex flex-col md:flex-row gap-4">
+    <section><SectionHeading eyebrow="Browse the tracker">Explore updates by topic</SectionHeading><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{topics.map(([title, body, href], i) => <Link key={title} href={href} className="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"><span className="text-xs font-bold text-indigo-700">0{i + 1} · TOPIC</span><h3 className="mt-2 font-semibold text-slate-950 group-hover:text-indigo-800">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{body}</p><span className="mt-4 inline-block text-sm font-semibold text-indigo-700">Explore →</span></Link>)}</div></section>
 
-              {/* IMAGE */}
-              <img
-                src={article.image}
-                alt={article.title}
-                className="w-full md:w-48 h-32 object-cover rounded-lg"
-              />
+    <section><div className="flex flex-wrap items-end justify-between gap-3"><SectionHeading eyebrow="Dated primary-source record">Latest developments</SectionHeading><a href={official} target="_blank" rel="noreferrer" className="mb-5 text-sm font-semibold text-indigo-700 underline underline-offset-4">View official notice list ↗</a></div><div className="space-y-3">{updates.map((u) => <article key={u.title} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><div className="flex flex-wrap items-center gap-2 text-xs"><span className="rounded-full bg-indigo-50 px-2.5 py-1 font-semibold text-indigo-800">{u.category}</span><time className="text-slate-500">{u.date}</time></div><h3 className="mt-3 text-lg font-bold text-slate-950">{u.title}</h3><p className="mt-2 text-sm leading-6 text-slate-700">{u.summary}</p><p className="mt-3 border-l-2 border-slate-300 pl-3 text-sm leading-6 text-slate-600"><strong className="text-slate-800">Why it matters: </strong>{u.why}</p><div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm"><External href={u.source}>Original source ↗</External>{u.analysis && <Link href={u.analysis} className="font-semibold text-indigo-700 underline decoration-indigo-300 underline-offset-4">Read full analysis →</Link>}</div></article>)}</div></section>
 
-              {/* CONTENT */}
-              <div className="flex-1 space-y-2">
-                <div className="flex items-center gap-2 text-xs">
-                  <span
-                    className={`px-2 py-1 rounded-full ${getTagStyle(
-                      article.color
-                    )}`}
-                  >
-                    {article.tag}
-                  </span>
-                  <span className="text-gray-400">{article.date}</span>
-                </div>
+    <section><SectionHeading eyebrow="Research and explainers">In-depth analysis</SectionHeading><div className="grid gap-4 lg:grid-cols-2">{[["Regional consultations", "8th Pay Commission State Visits: What Happened in Meetings and How Could They Affect Fitment Factor?", "A careful city-by-city review of published notices, the consultation process and the limits of what public records establish.", "/8th-cpc-state-wise-consultations", "Consultations · Evidence review"], ["Parliamentary record", "8th Pay Commission in Lok Sabha: Fitment Factor, Implementation Date and Government’s Official Position", "A close reading of Questions 3456 and 3571, including the beneficiary counts and the questions left unanswered.", "/8th-cpc-lok-sabha-questions-answers", "Parliament · Official answers"]].map(([eyebrow, title, desc, href, type]) => <Link key={href} href={href} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-indigo-300 hover:shadow-md"><span className="text-xs font-bold uppercase tracking-wider text-indigo-700">{eyebrow}</span><h3 className="mt-3 text-xl font-bold leading-snug text-slate-950">{title}</h3><p className="mt-3 text-sm leading-6 text-slate-600">{desc}</p><div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500"><span>{type}</span><span>Updated 25 Dec 2026</span></div><span className="mt-4 inline-block text-sm font-semibold text-indigo-700">Read the analysis →</span></Link>)}</div></section>
 
-                <h2 className="font-semibold text-sm md:text-base">
-                  {article.title}
-                </h2>
+    <section><SectionHeading eyebrow="From constitution to current record">Complete historical timeline</SectionHeading><ol className="relative ml-2 border-l border-slate-200">{timeline.map(([date, title, href]) => <li key={date} className="relative pb-6 pl-6 last:pb-0"><span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-indigo-600 ring-4 ring-indigo-50"/><time className="text-xs font-bold uppercase tracking-wide text-indigo-700">{date}</time><p className="mt-1 text-sm leading-6 text-slate-800">{title} <External href={href}>Source ↗</External></p></li>)}</ol></section>
 
-                <p className="text-xs md:text-sm text-gray-600">
-                  {article.summary}
-                </p>
+    <section><SectionHeading eyebrow="Primary references">Official documents and useful resources</SectionHeading><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{[["8th CPC official website", "https://8cpc.gov.in/"], ["Terms of Reference · 3 November 2025", "https://8cpc.gov.in/terms-of-reference/"], ["18-question questionnaire", "https://8cpc.gov.in/8th-central-pay-commission/"], ["Memorandum process and closure", "https://8cpc.gov.in/8cpc-memorandum-submission/"], ["Lok Sabha Unstarred Question 3456", "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU3456_qBmmiX.pdf"], ["Lok Sabha Unstarred Question 3571", "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU3571_uBzBwv.pdf"], ["Official Commission notices", official]].map(([label, href]) => <div key={href} className="rounded-lg border border-slate-200 bg-white p-4"><External href={href}>{label} ↗</External></div>)}</div></section>
 
-                {/* CRUX */}
-                <div className="bg-gray-50 p-2 rounded-md text-xs md:text-sm">
-                  👉 {article.crux}
-                </div>
-
-                {/* POINTS */}
-                <ul className="text-xs text-gray-600 list-disc pl-4 space-y-1">
-                  {article.points.map((p, i) => (
-                    <li key={i}>{p}</li>
-                  ))}
-                </ul>
-
-                {/* READ MORE */}
-                <button
-                  onClick={() =>
-                    setExpanded(expanded === article.id ? null : article.id)
-                  }
-                  className="text-xs text-indigo-600 font-medium"
-                >
-                  {expanded === article.id
-                    ? "Show Less"
-                    : "Read Full Analysis →"}
-                </button>
-
-                {/* EXPANDED */}
-                {expanded === article.id && (
-                  <div className="mt-3 space-y-2 text-sm text-gray-700">
-                    {article.content.map((c, i) => (
-                      <p key={i}>{c}</p>
-                    ))}
-                    {article.source && <a href={article.source} className="text-indigo-600 text-sm font-medium hover:underline">Official source →</a>}
-
-                    <div className="pt-2">
-                      <a
-                        href="/8th-cpc-pension-calculator"
-                        className="text-indigo-600 text-sm font-medium"
-                      >
-                        👉 Try Pension Calculator →
-                      </a>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+    <section className="rounded-2xl bg-slate-950 p-6 text-white sm:p-8"><h2 className="text-2xl font-bold">Explore pay, pension and arrears scenarios</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Use the site’s tools to model assumptions. Scenario outputs are estimates and do not represent an announced Commission recommendation.</p><div className="mt-5 flex flex-wrap gap-3">{[["8th CPC salary calculator", "/"], ["Arrear calculator", "/8th-cpc-arrear-calculator"], ["Pension calculator", "/8th-cpc-pension-calculator"], ["8th CPC pay matrix", "/8th-cpc-pay-matrix"]].map(([label, href]) => <Link key={href} href={href} className="rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-indigo-50">{label} →</Link>)}</div></section>
+  </main>;
 }

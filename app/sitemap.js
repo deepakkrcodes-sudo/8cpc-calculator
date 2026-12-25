@@ -5,6 +5,8 @@ export default function sitemap() {
     { url: "https://8cpccalculator.com/8th-cpc-pension-calculator" },
     { url: "https://8cpccalculator.com/8th-cpc-transport-allowance-calculator" },
     { url: "https://8cpccalculator.com/latest-8cpc-page" },
+    { url: "https://8cpccalculator.com/8th-cpc-state-wise-consultations" },
+    { url: "https://8cpccalculator.com/8th-cpc-lok-sabha-questions-answers" },
     { url: "https://8cpccalculator.com/7th-cpc-calculator" },
     { url: "https://8cpccalculator.com/7th-cpc-pay-matrix" },
     { url: "https://8cpccalculator.com/7th-cpc-pension-calculator" },
