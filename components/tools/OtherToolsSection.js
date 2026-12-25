@@ -87,10 +87,17 @@ export default function OtherToolsSection({ grouped = false }) {
             link: "/8th-cpc/insights",
             highlight: false
         },
+        {
+            title: "Latest 8th CPC Updates",
+            desc: "Follow official notices, parliamentary updates, consultations and in-depth analysis",
+            icon: "📰",
+            link: "/latest-8cpc-page",
+            highlight: true
+        },
     ];
 
     const orderedTools = grouped
-        ? [1, 7, 2, 8, 0, 3, 5, 6, 9, 4, 10].map(i => tools[i])
+        ? [1, 7, 2, 8, 0, 3, 5, 6, 9, 4, 10, 11].map(i => tools[i])
         : tools;
 
     return (

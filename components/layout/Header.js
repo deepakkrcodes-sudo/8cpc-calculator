@@ -50,7 +50,8 @@ export default function Header() {
     { title: "8th CPC Matrix", icon: "📈", link: "/8th-cpc-pay-matrix" },
     { title: "7th CPC Salary", icon: "📊", link: "/7th-cpc-calculator" },
     { title: "7th CPC Pension", icon: "💼", link: "/7th-cpc-pension-calculator" },
-    { title: "7th CPC Matrix", icon: "📋", link: "/7th-cpc-pay-matrix" }
+    { title: "7th CPC Matrix", icon: "📋", link: "/7th-cpc-pay-matrix" },
+    { title: "Latest 8th CPC Updates", icon: "📰", link: "/latest-8cpc-page", highlight: true }
   ];
 
   return (
