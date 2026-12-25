@@ -15,7 +15,8 @@ const timeline = [
   ["2026", "Regional visit notices", "Notices listed Jaipur (31 August–1 September), Chandigarh (16–18 September), Bengaluru (7–8 October) and Mumbai (22–23 October).", "Notices published", "https://8cpc.gov.in/whats-new/"],
   ["10 August 2026", "Parliamentary response", "The Ministry stated that the Commission had not submitted its recommendations at the time of the reply.", "Official clarification", "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU3456_qBmmiX.pdf"],
   ["Around May 2027", "Expected reporting period", "Approximate target based on 18 months from constitution. A submission date has not been confirmed.", "Expected", "https://8cpc.gov.in/about-us/"],
-  ["After submission", "Government examination", "The Government will consider recommendations and decide on implementation. No implementation date is confirmed.", "Future process", null]
+  ["After submission", "Government examination", "The Government will consider recommendations and decide on implementation. No implementation date is confirmed.", "Future process", null],
+  ["August 2027–May 2028", "Illustrative implementation window", "A 3–12 month planning range after the expected report period, informed by the time previous Pay Commissions took to issue implementation orders. This is an estimate, not an announced schedule.", "Estimate", null, "/8th-cpc/insights/when-will-8th-pay-commission-be-implemented"]
 ];
 
 export function HomeLatestUpdates() {
@@ -40,14 +41,15 @@ export function HomeTimeline() {
   return <section className="bg-white p-4 rounded-xl shadow-sm space-y-4">
     <h2 className="text-lg font-semibold text-gray-900">8th CPC Status and Timeline</h2>
     <div className="space-y-3">
-      {timeline.map(([date, title, description, status, source]) => {
-        const future = status === "Expected" || status === "Future process";
+      {timeline.map(([date, title, description, status, source, article]) => {
+        const future = status === "Expected" || status === "Future process" || status === "Estimate";
         const complete = status === "Completed" || status === "Closed";
         return <div key={title} className={`border-l-4 pl-4 py-1 ${future ? "border-amber-400" : complete ? "border-green-600" : "border-blue-600"}`}>
           <p className="text-xs font-semibold text-gray-600">{date} · {status}</p>
           <h3 className="font-semibold text-gray-900">{title}</h3>
           <p className="mt-1 text-sm text-gray-700">{description}</p>
           {source && <a href={source} className="text-xs font-medium text-indigo-600 hover:underline">Official source</a>}
+          {article && <Link href={article} className="text-xs font-medium text-indigo-600 hover:underline">How this estimate is formed</Link>}
         </div>;
       })}
     </div>
