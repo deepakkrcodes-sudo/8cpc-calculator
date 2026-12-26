@@ -16,7 +16,7 @@ export const metadata = {
   ],
 
   alternates: {
-    canonical: "https://8cpccalculator.com/8th-cpc-pension-arrear-calculator"
+    canonical: "https://8cpccalculator.com/8th-cpc-pension-arrear"
   }
 };
 const faqSchema = {
