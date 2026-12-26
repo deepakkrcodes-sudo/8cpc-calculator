@@ -6,7 +6,7 @@ export const metadata = {
   description:
     "A deep editorial history of Indian Pay Commissions from the 1st to 7th CPC, with insights on what past salary reforms indicate for the 8th CPC.",
   alternates: {
-    canonical: "https://8cpccalculator.com/blog/history-of-pay-commission-india"
+    canonical: "https://8cpccalculator.com/8th-cpc/insights/history-of-pay-commission-india"
   }
 };
 

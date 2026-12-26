@@ -17,6 +17,11 @@ const nextConfig = {
         destination: '/8th-cpc-arrear-calculator',
         permanent: true,
       },
+      {
+        source: '/blog/8th-cpc-questions-analysis',
+        destination: '/8th-cpc/insights/8th-cpc-questions-analysis',
+        statusCode: 301,
+      },
 
       // =============================
       // WWW → NON-WWW (IMPORTANT)

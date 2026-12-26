@@ -7,7 +7,7 @@ export const metadata = {
   description:
     "Data-driven editorial analysis of the most probable 8th CPC fitment factor in 2026, covering 1.92, 2.28, 2.57 and 3.83 scenarios.",
   alternates: {
-    canonical: "https://8cpccalculator.com/blog/expected-fitment-factor-8th-cpc"
+    canonical: "https://8cpccalculator.com/8th-cpc/insights/most-probable-fitment-factor-8th-cpc"
   }
 };
 

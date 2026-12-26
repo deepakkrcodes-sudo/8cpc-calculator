@@ -6,7 +6,7 @@ export const metadata = {
   description:
     "In-depth editorial analysis of 8th CPC consultation questions with past trends, fitment factor prediction, CPI impact and fiscal reasoning.",
   alternates: {
-    canonical: "https://8cpccalculator.com/blog/8th-cpc-questions-analysis"
+    canonical: "https://8cpccalculator.com/8th-cpc/insights/8th-cpc-questions-analysis"
   }
 };
 

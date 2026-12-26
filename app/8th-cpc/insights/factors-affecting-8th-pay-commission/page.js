@@ -6,7 +6,7 @@ export const metadata = {
   description:
     "Deep editorial analysis of the economic, fiscal and administrative factors that may shape 8th CPC salary, pension, allowances and fitment factor decisions.",
   alternates: {
-    canonical: "https://8cpccalculator.com/blog/factors-affecting-8th-pay-commission"
+    canonical: "https://8cpccalculator.com/8th-cpc/insights/factors-affecting-8th-pay-commission"
   }
 };
 
